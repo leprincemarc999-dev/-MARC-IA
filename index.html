@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>MARC-IA - Intelligence artificielle</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d1b;color:#f5f7ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+ padding:12px 18px;display:flex;align-items:center;
+ gap:12px;border-bottom:1px solid #26334b;
+ position:sticky;top:0;background:#080d1b;z-index:5;
+}
+.logo{
+ width:55px;height:55px;object-fit:contain;
+ border-radius:50%;background:white;
+}
+.brand{font-size:22px;font-weight:bold}
+.brand span{color:#24caff}
+header small{display:block;color:#9caac2;font-size:11px;margin-top:4px}
+.menu{margin-left:auto;background:none;border:0;color:white;font-size:25px}
+
+main{max-width:850px;margin:auto;padding:25px 18px 100px}
+.welcome{text-align:center;margin:35px 0}
+.hero-logo{
+ width:190px;height:190px;object-fit:contain;
+ border-radius:50%;background:white;
+ box-shadow:0 0 35px #168cff55;
+}
+h1{font-size:30px;margin:20px 0 10px}
+h1 span{color:#24caff}
+.subtitle{color:#a6b2ca;line-height:1.6}
+
+.features{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin:30px 0;
+}
+.feature{
+ background:#111b30;border:1px solid #263957;
+ border-radius:16px;padding:17px;
+ font-size:14px;
+}
+.feature b{display:block;font-size:25px;margin-bottom:10px}
+.feature span{display:block;color:#aab7cf;font-size:12px;margin-top:7px;line-height:1.5}
+
+.chat{margin-top:35px}
+.messages{display:flex;flex-direction:column;gap:13px;margin-bottom:15px}
+.message{padding:13px 16px;border-radius:16px;max-width:88%;line-height:1.5}
+.user{align-self:flex-end;background:#155eaa}
+.assistant{align-self:flex-start;background:#142039;border:1px solid #293a58}
+
+.composer{
+ background:#111b30;border:1px solid #344968;
+ border-radius:20px;padding:12px;
+}
+textarea{
+ width:100%;background:transparent;border:0;outline:0;
+ color:white;resize:vertical;min-height:65px;
+ font-size:16px;font-family:inherit;
+}
+textarea::placeholder{color:#8291aa}
+.tools{display:flex;align-items:center;gap:10px}
+.tools button{
+ background:#1c2b45;color:white;border:0;
+ border-radius:12px;padding:11px 14px;font-size:14px;
+}
+.tools .send{margin-left:auto;background:#087fe5;font-weight:bold}
+#fileName{font-size:11px;color:#8fcfff;overflow-wrap:anywhere}
+#fileInput{display:none}
+.note{text-align:center;color:#8291aa;font-size:11px;margin-top:13px}
+footer{text-align:center;color:#63738e;font-size:12px;margin-top:40px}
+
+@media(min-width:600px){
+ .features{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <img src="logo.png" alt="Logo MARC-IA" class="logo">
+ <div>
+  <div class="brand">MARC-<span>IA</span></div>
+  <small>Votre intelligence, sans frontières</small>
+ </div>
+ <button class="menu" aria-label="Menu">☰</button>
+</header>
+
+<main>
+
+<section class="welcome" id="welcome">
+ <img src="logo.png" alt="Robot MARC-IA devant le globe" class="hero-logo">
+ <h1>Bienvenue sur <span>MARC-IA</span></h1>
+ <p class="subtitle">
+ Votre compagnon intelligent pour apprendre, réfléchir,
+ créer et trouver des solutions.
+ </p>
+</section>
+
+<section class="features">
+ <div class="feature">
+  <b>💬</b>Conversation intelligente
+  <span>Discutez librement et obtenez des idées.</span>
+ </div>
+ <div class="feature">
+  <b>🧠</b>Sciences et calculs
+  <span>Résolvez des problèmes et explorez les sciences.</span>
+ </div>
+ <div class="feature">
+  <b>🎨</b>Création d'images
+  <span>Imaginez et transformez vos créations.</span>
+ </div>
+ <div class="feature">
+  <b>📁</b>Documents
+  <span>Importez et analysez vos fichiers.</span>
+ </div>
+ <div class="feature">
+  <b>💻</b>Programmation
+  <span>Développez vos idées et vos projets.</span>
+ </div>
+ <div class="feature">
+  <b>🌍</b>Connaissances
+  <span>Découvrez le monde et ses possibilités.</span>
+ </div>
+</section>
+
+<section class="chat">
+ <div class="messages" id="messages"></div>
+
+ <div class="composer">
+  <textarea id="prompt"
+  placeholder="Posez votre question à MARC-IA..."></textarea>
+
+  <div id="fileName"></div>
+
+  <div class="tools">
+   <label for="fileInput">
+    <button type="button">📎 Joindre</button>
+   </label>
+
+   <input id="fileInput" type="file"
+   accept="image/*,.pdf,.doc,.docx,.txt,.xls,.xlsx,.ppt,.pptx">
+
+   <button class="send" id="send">Envoyer ➤</button>
+  </div>
+ </div>
+
+ <p class="note">
+ MARC-IA est en construction. Son intelligence artificielle sera bientôt connectée.
+ </p>
+</section>
+
+<footer>
+ © 2026 MARC-IA · Une seule application, une multitude de compétences.
+</footer>
+
+</main>
+
+<script>
+const promptBox=document.getElementById('prompt');
+const messages=document.getElementById('messages');
+const fileInput=document.getElementById('fileInput');
+const fileName=document.getElementById('fileName');
+
+fileInput.addEventListener('change',()=>{
+ const file=fileInput.files[0];
+ fileName.textContent=file ? "Fichier sélectionné : "+file.name : "";
+});
+
+document.getElementById('send').addEventListener('click',()=>{
+ const value=promptBox.value.trim();
+ const file=fileInput.files[0];
+
+ if(!value && !file)return;
+
+ const user=document.createElement('div');
+ user.className='message user';
+ user.textContent=value || "Fichier joint : "+file.name;
+ messages.appendChild(user);
+
+ const answer=document.createElement('div');
+ answer.className='message assistant';
+ answer.textContent="Bienvenue ! L'interface de MARC-IA fonctionne. Le moteur d'intelligence artificielle sera connecté dans une prochaine étape.";
+ messages.appendChild(answer);
+
+ promptBox.value='';
+ fileInput.value='';
+ fileName.textContent='';
+ document.getElementById('welcome').style.display='none';
+});
+</script>
+
+</body>
+</html>
